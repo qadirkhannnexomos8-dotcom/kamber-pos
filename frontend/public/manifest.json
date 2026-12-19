@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Kamber Traders Wholesale POS",
+  "short_name": "Kamber POS",
+  "description": "Wholesale construction materials billing and reporting.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#182026",
+  "icons": [
+    { "src": "/icons/pos-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/pos-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/pos-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

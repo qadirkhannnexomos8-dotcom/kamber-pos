@@ -1,0 +1,166 @@
+/* Screen-only sizing for the billing workspace. Receipt printing stays independent. */
+@media screen {
+  .new-bill-view {
+    --bill-title: 24px;
+    --bill-heading: 18px;
+    --bill-label: 13px;
+    --bill-help: 12px;
+    --bill-input: 15px;
+    --bill-total: 28px;
+    --bill-input-padding: 10px 13px;
+  }
+
+  .new-bill-view .billing-topbar h1,
+  .new-bill-view .pos-page .pos-intro h2 {
+    font-size: var(--bill-title) !important;
+    line-height: 1.25;
+  }
+
+  .new-bill-view .pos-page :is(.form-section-heading h3, .summary-heading h3) {
+    font-size: var(--bill-heading) !important;
+    line-height: 1.3;
+  }
+
+  .new-bill-view .pos-page :is(.field-group, .item-name-control label,
+    .item-unit-control label, .compact-field > span, .line-total-cell > span,
+    .payment-label, .summary-lines, .discount-line, .summary-total > span) {
+    font-size: var(--bill-label) !important;
+    line-height: 1.4;
+  }
+
+  .new-bill-view .pos-page :is(.form-section-heading p, .section-count,
+    .items-count, .rate-lock-badge, .rate-warning, .rate-hint, .approval-note,
+    .owner-warning, .local-note, .lock-warning, .form-message, .card-eyebrow) {
+    font-size: var(--bill-help) !important;
+    line-height: 1.45;
+  }
+
+  .new-bill-view .pos-page :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: var(--bill-input) !important;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    border-width: 1px;
+    transform: none;
+  }
+  .new-bill-view .pos-page :is(input, select, textarea)::placeholder {
+    font-size: var(--bill-input) !important;
+  }
+  .new-bill-view .pos-page :is(.field-group input, .item-name-control input,
+    .item-unit-control input, .compact-field > input) {
+    height: auto;
+    min-height: 40px;
+    padding: var(--bill-input-padding);
+  }
+  .new-bill-view .pos-page .field-with-icon input { padding-inline-start: 34px; }
+  .new-bill-view .pos-page .field-with-icon svg { top: 50%; transform: translateY(-50%); }
+  .new-bill-view .pos-page :is(.money-input, .discount-input) {
+    min-width: 0;
+    height: 40px;
+    border-width: 1px;
+  }
+  .new-bill-view .pos-page :is(.money-input, .discount-input) input {
+    flex: 1 1 0;
+    width: 0;
+    height: 100%;
+    min-height: 0;
+    padding: 0 8px;
+    border: 0;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+  }
+  .new-bill-view .pos-page :is(input, select, textarea):focus {
+    outline: none !important;
+    transform: none !important;
+    border-color: #e8e6e0;
+    box-shadow: 0 0 0 2px #779487 !important;
+  }
+  .new-bill-view .pos-page .bill-item-row:focus-within { border-color: #eeece6; }
+  .new-bill-view .pos-page :is(.money-input, .discount-input) input:focus {
+    box-shadow: none !important;
+  }
+  .new-bill-view .pos-page :is(.money-input, .discount-input):focus-within {
+    box-shadow: 0 0 0 2px #779487;
+  }
+
+  .new-bill-view .pos-page :is(.pos-layout, .pos-main-column, .form-grid,
+    .field-group, .bill-reference-fields, .field-with-icon, .item-list,
+    .bill-item-row, .item-row-top, .item-row-bottom, .item-name-control,
+    .item-unit-control, .compact-field, .line-total-cell, .summary-card) {
+    min-width: 0;
+  }
+  .new-bill-view .pos-page .bill-reference-fields {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .new-bill-view .pos-page .summary-total {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 8px;
+  }
+  .new-bill-view .pos-page .summary-total strong {
+    min-width: 0;
+    font-size: var(--bill-total) !important;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (min-width: 641px) {
+  .new-bill-view .pos-page .form-grid-customer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .new-bill-view .pos-page .wide-field { grid-column: auto; }
+  .new-bill-view .pos-page :is(.customer-form-card, .items-card, .summary-card) { padding: 20px; }
+  .new-bill-view .pos-page .item-row-top {
+    grid-template-columns: 28px minmax(0, 1.3fr) minmax(0, .8fr) 28px;
+    gap: 10px;
+  }
+  .new-bill-view .pos-page .item-row-bottom {
+    grid-template-columns: 28px repeat(3, minmax(0, 1fr)) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .new-bill-view .pos-page .ref-field { grid-column: auto; }
+  .new-bill-view .pos-page .line-total-cell { grid-column: auto; }
+}
+
+@media screen and (max-width: 640px) {
+  .new-bill-view {
+    --bill-title: 18px;
+    --bill-heading: 15px;
+    --bill-label: 12px;
+    --bill-help: 11px;
+    --bill-input: 13px;
+    --bill-total: 20px;
+    --bill-input-padding: 9px 11px;
+  }
+  .new-bill-view .pos-page .form-grid-customer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .new-bill-view .pos-page .wide-field { grid-column: 1 / -1; }
+  .new-bill-view .pos-page .bill-reference-fields { grid-template-columns: minmax(0, 1fr); }
+  .new-bill-view .pos-page .field-with-icon input { padding-inline: 11px; }
+  .new-bill-view .pos-page :is(.customer-form-card, .items-card, .summary-card) { padding: 14px; }
+  .new-bill-view .pos-page .item-row-top {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) 26px;
+    gap: 6px;
+  }
+  .new-bill-view .pos-page .item-row-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media screen and (min-width: 380px) and (max-width: 640px) {
+  .new-bill-view .pos-page .bill-reference-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

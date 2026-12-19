@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base: Sindhi RTL ---------- */
+@layer base {
+  html {
+    direction: rtl;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Noto Naskh Arabic", "Lateef", serif;
+    line-height: 1.9; /* Naskh needs extra height so marks don't clip */
+    background-color: #f4f6f8;
+    color: #1a1d20;
+    -webkit-font-smoothing: antialiased;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  input,
+  select,
+  button,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Keep phone numbers, prices and bill numbers reading left-to-right */
+  input[type="number"],
+  input[type="tel"] {
+    direction: ltr;
+    text-align: right;
+  }
+}
+
+/* ---------- Reusable component classes ---------- */
+@layer components {
+  .btn-gold {
+    @apply bg-gold text-charcoal font-bold rounded-lg px-5 py-2
+           hover:bg-gold-dark transition-colors
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-white border border-line rounded-xl p-4;
+  }
+
+  .field {
+    @apply w-full bg-white border border-line rounded-lg px-3 py-1.5
+           focus:outline-none focus:ring-2 focus:ring-gold/60;
+  }
+}
+
+/* ---------- Print: 80mm thermal receipt ---------- */
+@page {
+  size: 80mm auto; /* continuous roll, height follows content */
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    width: 80mm;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide the whole app except the receipt */
+  body * {
+    visibility: hidden;
+  }
+
+  #receipt,
+  #receipt * {
+    visibility: visible;
+  }
+
+  #receipt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80mm;
+    max-width: 80mm;
+    margin: 0;
+    padding: 4mm 3mm;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    font-size: 12px;
+    color: #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact; /* keeps the black "باقي رقم" bar and barcode */
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
